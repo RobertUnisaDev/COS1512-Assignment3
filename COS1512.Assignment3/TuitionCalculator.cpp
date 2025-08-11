@@ -34,7 +34,7 @@ void TuitionCalculator::inputData() {
 }
 
 double TuitionCalculator::calculateTotalFees() const {
-    if (numRepeatModules > 0) {
+    if (numRepeatModules > 0 && repeatModuleFee > 0) {
         return calcFees(numNewModules, newModuleFee, numRepeatModules, repeatModuleFee);
     }
     else {

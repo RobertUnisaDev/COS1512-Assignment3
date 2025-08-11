@@ -2,6 +2,27 @@
 #include "InputValidator.h"
 #include <iostream>
 
+Application::Application() {
+    examCalc = new ExamCalculator();
+    tuitionCalc = new TuitionCalculator();
+}
+
+Application::~Application() {
+    cleanup();
+}
+
+void Application::cleanup() {
+    if (examCalc != nullptr) {
+        delete examCalc;
+        examCalc = nullptr;
+    }
+    
+    if (tuitionCalc != nullptr) {
+        delete tuitionCalc;
+        tuitionCalc = nullptr;
+    }
+}
+
 int Application::getMenuChoice() {
     int choice;
     do {
@@ -22,7 +43,8 @@ bool Application::waitForUserInput() {
     bool restart = InputValidator::getYesNoInput("Would you like to restart the program? ([Y|y]es/[N|n]o): ");
 
     if (!restart) {
-        std::cout << "Exiting program.\n";
+        std::cout << "Preparing to exit program...\n";
+        cleanup();  // Explicitly cleanup before exit
     }
 
     return restart;
@@ -35,12 +57,12 @@ void Application::run() {
         int choice = getMenuChoice();
 
         if (choice == 1) {
-            examCalc.inputMarks();
-            examCalc.displayResults();
+            examCalc->inputMarks();
+            examCalc->displayResults();
         }
         else if (choice == 2) {
-            tuitionCalc.inputData();
-            tuitionCalc.displayResults();
+            tuitionCalc->inputData();
+            tuitionCalc->displayResults();
         }
 
         continueProgram = waitForUserInput();
